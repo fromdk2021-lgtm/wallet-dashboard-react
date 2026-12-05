@@ -77,7 +77,7 @@ export default function Wallet(){
     const [isConnecting, setIsConnect] = useState(false);
     const [statusCon, setStatusCon] = useState({ text: '', color: 'black' });
 
-    const [adresPol, setAdresPol] = useState<string>('');
+    const [adresOfSender, setAdresOfSender] = useState<string>('');
     const [sumPer, setSumPer] = useState<string>('');
     const [isSent, setIsSent] = useState(false);
     const [sendBtnText, setSendBtnText] = useState<string>('Отправить');
@@ -110,11 +110,130 @@ export default function Wallet(){
 
     function resetWalletUI() {
         setAccount(null)
-        setBalance('Баланс кошелька: —');
-        setChain('Сеть кошелька: —');
+        setBalance('—');
+        setChain('—');
         setConWallet('Подключить кошелек');
         setStatusCon({ text: 'Кошелек отключен', color: 'red' });
     }
+
+    async function handleWallet() {
+        if (!window.ethereum || !window.ethereum.isMetaMask) {
+            setStatusCon({ text: 'Установите MetaMask', color: 'red' });
+            return;
+        }
+    
+        try {
+
+            setIsConnect(true);
+            setConWallet('Подключение...');
+    
+            const accounts = (await window.ethereum.request({
+                method: 'eth_requestAccounts',
+            })) as string[];
+    
+            if (accounts.length > 0) {
+                await updateWalletUI(accounts[0]);
+                setConWallet('Подключить кошелек');
+                setStatusCon({ text: 'Кошелек подключен', color: 'green' });
+            }
+        } catch (error: any) {
+            if (error.code === 4001) {
+                setStatusCon({ text: 'Вы отклонили подключение кошелька', color: 'red' });
+            }else if (error.code === -32002) {
+                setStatusCon({ text: 'Запрос уже ожидает подтверждения. Откройте расширение кошелька', color: 'red' });
+            }else if (error.code === 4902) {
+                setStatusCon({ text: 'Эта сеть не добавлена в ваш кошелек', color: 'red' });
+            }else {
+                setStatusCon({ text: 'Произошла ошибка', color: 'red' });
+            }
+            setConWallet('Подключить кошелек');
+        } finally {
+            setIsConnect(false);
+        }
+    }
+
+    async function handleSend(event: React.FormEvent){
+        event.preventDefault();
+        if (!window.ethereum) return;
+        if(!adresOfSender.trim() || !sumPer.trim()){
+            setStatusForm({ text: 'Заполните адрес и сумму', color: 'red' });
+            return;
+        }
+    
+        try {
+
+            setIsSent(true);
+            setSendBtnText('Подтвердите в кошельке...');
+    
+            const accounts = (await window.ethereum.request({
+                method: 'eth_requestAccounts',
+            })) as string[];
+            const sender = accounts[0];
+    
+            const valueHex: HexString = ethToHexWei(sumPer.trim());
+    
+            const transactionParameters = {
+                from: sender,
+                to: adresOfSender.trim(),
+                value: valueHex,
+            };
+    
+            const txHash = (await window.ethereum.request({
+                method: 'eth_sendTransaction',
+                params: [transactionParameters],
+            })) as string;
+    
+            setSendBtnText('Ожидание в сети...');
+
+            setStatusForm({ text: 'Транзакция в обработке...', color: 'orange' });
+    
+            await waitForTransaction(txHash);
+    
+            await updateWalletUI(sender);
+    
+            setStatusForm({ text: 'Перевод выполнен', color: 'green' });
+
+        } catch (error: any) {
+            if(error?.code === 4001){
+                setStatusForm({ text: 'Транзакция отклонена', color: 'red' });
+            }else{
+                setStatusForm({ text: 'Ошибка отправки', color: 'red' });
+            }
+        } finally {
+            setIsSent(false);
+            setSendBtnText('Отправить');
+
+        }
+    }
+
+    useEffect(() => {
+        const provider = window.ethereum;
+        if (!provider) return;
+    
+        const handleAccountsChanged = async (accounts: string[]) => {
+            if (accounts.length === 0) {
+                console.log('Кошелек отключен пользователем');
+                resetWalletUI();
+            } else {
+                console.log('Аккаунт изменен на:', accounts[0]);
+                await updateWalletUI(accounts[0]);
+            }
+        };
+    
+        const handleChainChanged = async (newChainIdHex: string) => {
+            if (account) {
+                await updateWalletUI(account);
+            }
+        };
+    
+        provider.on('accountsChanged', handleAccountsChanged);
+        provider.on('chainChanged', handleChainChanged);
+        return () => {
+            provider.removeListener?.('accountsChanged', handleAccountsChanged);
+            provider.removeListener?.('chainChanged', handleChainChanged);
+        };
+    }, [account]);
+    
 
     return(
         <div></div>
