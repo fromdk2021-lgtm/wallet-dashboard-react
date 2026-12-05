@@ -233,9 +233,39 @@ export default function Wallet(){
             provider.removeListener?.('chainChanged', handleChainChanged);
         };
     }, [account]);
-    
+
 
     return(
-        <div></div>
+        <div>
+            <div>
+                <div>
+                    <p>Адресс кашелька: {account ? `${account.slice(0, 7)}...${account.slice(-5)}` : 'не подключен'}</p>
+                    <p>Баланс: {balance}</p>
+                    <p>Сеть: {chain}</p>
+                </div>
+                <button onClick={handleWallet} disabled={isConnecting}>{conWallet}</button>
+                <p style={{ color: statusCon.color }}>{statusCon.text}</p>
+            </div>
+
+            <div>
+                <form onSubmit={handleSend}>
+                    <input 
+                    type="text" 
+                    value={adresOfSender}
+                    onChange={(e) => setSumPer(e.target.value)}
+                    placeholder="Введите адрес получателя"
+                    />
+
+                    <input 
+                    type="text" 
+                    value={sumPer}
+                    onChange={(e) => setAdresOfSender(e.target.value)}
+                    placeholder="Введите сумму перевода"
+                    />
+                    <button type="submit" disabled={isSent}>{sendBtnText}</button>
+                    <p style={{ color: statusForm.color }}>{statusForm.text}</p>
+                </form>
+            </div>
+        </div>
     );
 }
