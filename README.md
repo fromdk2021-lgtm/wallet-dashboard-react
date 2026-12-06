@@ -1,10 +1,11 @@
 # Wallet Dashboard (React)
 
-Веб-приложение, которое подключается к MetaMask и показывает адрес, баланс и сеть пользователя. Учебный проект на React и TypeScript, работает с тестовой сетью Sepolia. Это переписанная на React версия моего проекта на чистом TypeScript: [ссылка на репозиторий проекта 2].
+Веб-приложение, которое подключается к MetaMask и показывает адрес, баланс и сеть пользователя. Учебный проект на React и TypeScript, работает с тестовой сетью Sepolia. Это переписанная на React версия моего проекта на чистом TypeScript: https://github.com/fromdk2021-lgtm/wallet-dashboard.git
 
-**Демо:** https://wallet-dashboard-react.vercel.app
+**Демо:** https://wallet-dashboard-react-f1q7.vercel.app
 
-![Скриншот](docs/screenshot.png)
+![Скриншот_1](img/project1.png)
+![Скриншот_2](img/project2.png)
 
 ## Что умеет
 
