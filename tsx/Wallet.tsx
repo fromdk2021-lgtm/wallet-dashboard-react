@@ -83,6 +83,15 @@ export default function Wallet(){
     const [sendBtnText, setSendBtnText] = useState<string>('Отправить');
     const [statusForm, setStatusForm] = useState({ text: '', color: 'black' });
 
+    const [darkMode, setDarkMode] = useState(() => {
+        return localStorage.getItem("theme") === "dark";
+    });
+
+    useEffect(() => {
+        document.documentElement.classList.toggle("dark", darkMode);
+        localStorage.setItem("theme", darkMode ? "dark" : "light");
+    }, [darkMode]);
+
     async function updateWalletUI(account: string) {
         const provider = window.ethereum;
         if (!provider) return;
@@ -237,23 +246,32 @@ export default function Wallet(){
 
     return(
         <div>
-            <div>
+            <button
+            onClick={() => setDarkMode(!darkMode)}
+            className="fixed top-4 right-4 sm:top-6 sm:right-6 lg:top-8 lg:right-8 z-50 shrink-0 border-2 border-black dark:border-slate-500 rounded-lg px-4 py-2 font-medium bg-gray-100 dark:bg-slate-800 hover:opacity-80 cursor-pointer"
+            >
+                {darkMode ? "🌙" : "☀️"}
+            </button>
+
+
+            <div className="w-full max-w-[440px] box-border p-6 bg-white border-gray-200 dark:bg-slate-900 dark:border-slate-800 dark:shadow-none border rounded-[14px] shadow-[0_4px_12px_rgba(0, 0, 0, 0.04)]">
                 <div>
-                    <p>Адресс кашелька: {account ? `${account.slice(0, 7)}...${account.slice(-5)}` : 'не подключен'}</p>
-                    <p>Баланс: {balance}</p>
-                    <p>Сеть: {chain}</p>
+                    <p className="my-2">Адресс кашелька: {account ? `${account.slice(0, 7)}...${account.slice(-5)}` : 'не подключен'}</p>
+                    <p className="my-2">Баланс: {balance}</p>
+                    <p className="my-2">Сеть: {chain}</p>
                 </div>
-                <button onClick={handleWallet} disabled={isConnecting}>{conWallet}</button>
-                <p style={{ color: statusCon.color }}>{statusCon.text}</p>
+                <button onClick={handleWallet} disabled={isConnecting} className="w-full mt-1.5 py-3 px-5 text-[15px] font-semibold font-[inherit] text-white bg-blue-600 dark:bg-blue-500 border-none rounded-[10px] cursor-pointer select-none transition-colors duration-200 ease-in-out enabled:hover:bg-blue-700 dark:enabled:hover:bg-blue-600 disabled:opacity-60 disabled:cursor-not-allowed">{conWallet}</button>
+                <p style={{ color: statusCon.color }} className="my-2">{statusCon.text}</p>
             </div>
 
-            <div>
+            <div className="w-full max-w-[440px] box-border p-6 bg-white border bg-white border-gray-200 dark:bg-slate-900 dark:border-slate-800 dark:shadow-none rounded-[14px] shadow-[0_4px_12px_rgba(0, 0, 0, 0.04)] flex flex-col p-3">
                 <form onSubmit={handleSend}>
                     <input 
                     type="text" 
                     value={adresOfSender}
                     onChange={(e) => setSumPer(e.target.value)}
                     placeholder="Введите адрес получателя"
+                    className="w-full box-border py-[11px] px-[15px] text-[15px] font-[inherit] text-gray-900 dark:text-slate-100 bg-gray-50 dark:bg-slate-800/80 border-[1.5px] border-gray-200 dark:border-slate-700 rounded-[10px] outline-none transition-colors duration-200 ease-in-out placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:border-blue-500 focus:bg-white dark:focus:bg-slate-950"
                     />
 
                     <input 
@@ -261,9 +279,10 @@ export default function Wallet(){
                     value={sumPer}
                     onChange={(e) => setAdresOfSender(e.target.value)}
                     placeholder="Введите сумму перевода"
+                    className="w-full box-border py-[11px] px-[15px] text-[15px] font-[inherit] text-gray-900 dark:text-slate-100 bg-gray-50 dark:bg-slate-800/80 border-[1.5px] border-gray-200 dark:border-slate-700 rounded-[10px] outline-none transition-colors duration-200 ease-in-out placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:border-blue-500 focus:bg-white dark:focus:bg-slate-950"
                     />
-                    <button type="submit" disabled={isSent}>{sendBtnText}</button>
-                    <p style={{ color: statusForm.color }}>{statusForm.text}</p>
+                    <button type="submit" disabled={isSent} className="w-full mt-1.5 py-3 px-5 text-[15px] font-semibold font-[inherit] text-white bg-blue-600 dark:bg-blue-500 border-none rounded-[10px] cursor-pointer select-none transition-colors duration-200 ease-in-out enabled:hover:bg-blue-700 dark:enabled:hover:bg-blue-600 disabled:opacity-60 disabled:cursor-not-allowed">{sendBtnText}</button>
+                    <p style={{ color: statusForm.color }} className="my-2">{statusForm.text}</p>
                 </form>
             </div>
         </div>

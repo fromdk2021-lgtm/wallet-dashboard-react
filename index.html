@@ -4,8 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard</title>
+    <script>
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+    <link rel="stylesheet" href="css/main.css">
   </head>
-  <body>
+  <body class="flex flex-col items-center gap-[24px] my-[40px] mx-auto px-4 font-sans bg-gray-100 dark:bg-slate-950 dark:text-slate-100">
     <div id="root"></div>
     <script type="module" src="/tsx/main.tsx"></script>
   </body>
