@@ -269,7 +269,7 @@ export default function Wallet(){
                     <input 
                     type="text" 
                     value={adresOfSender}
-                    onChange={(e) => setSumPer(e.target.value)}
+                    onChange={(e) => setAdresOfSender(e.target.value)}
                     placeholder="Введите адрес получателя"
                     className="w-full box-border py-[11px] px-[15px] text-[15px] font-[inherit] text-gray-900 dark:text-slate-100 bg-gray-50 dark:bg-slate-800/80 border-[1.5px] border-gray-200 dark:border-slate-700 rounded-[10px] outline-none transition-colors duration-200 ease-in-out placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:border-blue-500 focus:bg-white dark:focus:bg-slate-950"
                     />
@@ -277,7 +277,7 @@ export default function Wallet(){
                     <input 
                     type="text" 
                     value={sumPer}
-                    onChange={(e) => setAdresOfSender(e.target.value)}
+                    onChange={(e) => setSumPer(e.target.value)}
                     placeholder="Введите сумму перевода"
                     className="w-full box-border py-[11px] px-[15px] text-[15px] font-[inherit] text-gray-900 dark:text-slate-100 bg-gray-50 dark:bg-slate-800/80 border-[1.5px] border-gray-200 dark:border-slate-700 rounded-[10px] outline-none transition-colors duration-200 ease-in-out placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:border-blue-500 focus:bg-white dark:focus:bg-slate-950"
                     />
